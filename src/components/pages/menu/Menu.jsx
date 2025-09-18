@@ -18,17 +18,18 @@ const Menu = () => {
 
   useEffect(() => {
     getProduct();
-  }, [lang]); 
+  }, [lang]);
 
   const filterProducts = (category) => {
     if (!category) {
-      setFilteredProducts(product); 
+      setFilteredProducts(product);
     } else {
       const filtered = product.filter((el) => el.category === category);
       setFilteredProducts(filtered);
     }
-    setSelectedProduct(null); 
+    setSelectedProduct(null);
   };
+  console.log(product);
 
   return (
     <section id={scss.Menu}>
@@ -105,35 +106,36 @@ const Menu = () => {
                     <div className={scss.info_bottom}>
                       <div className={scss.info_right}>
                         <h2>{selectedProduct.name}</h2>
-                        <p>{selectedProduct.description}</p>
+                        <p>{selectedProduct.ingredients}</p>
                       </div>
                       <span>${selectedProduct.price}</span>
                     </div>
                   </div>
-                  <div className={scss.extras}>
-                    <div className={scss.drinks}>
-                      <h4>Extras</h4>
-                      <div className={scss.price}>
-                        <p>Cherry</p>
-                        <p>$0.90</p>
-                      </div>
-                      <div className={scss.price}>
-                        <p>Cherry</p>
-                        <p>$0.90</p>
+                  {product.map((el) => (
+                    <div key={el.id} className={scss.extras}>
+                      <div className={scss.drinks}>
+                        <h4>Extras</h4>
+                        <div className={scss.price}>
+                          <p>{el.extras_product.map((item) => item.title)}</p>
+                          <p>{el.extras_product.map((item) => item.price)}</p>
+                        </div>
+                        <div className={scss.price}>
+                          <p>{el.extras_product.map((item) => item.title)}</p>
+                          <p>{el.extras_product.map((item) => item.price)}</p>
+                        </div>
+
+                        <h4>Drinks</h4>
+                        <div className={scss.price}>
+                          <p>{el.drinks_product.map((item) => item.title)}</p>
+                          <p>{el.drinks_product.map((item) => item.price)}</p>
+                        </div>
+                        <div className={scss.price}>
+                          <p>{el.drinks_product.map((item) => item.title)}</p>
+                          <p>{el.drinks_product.map((item) => item.price)}</p>
+                        </div>
                       </div>
                     </div>
-                    <div className={scss.drinks}>
-                      <h4>Drinks</h4>
-                      <div className={scss.price}>
-                        <p>Cola</p>
-                        <p>$0.90</p>
-                      </div>
-                      <div className={scss.price}>
-                        <p>Cola</p>
-                        <p>$0.90</p>
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 <div className={scss.similar}>
@@ -167,7 +169,7 @@ const Menu = () => {
                     <img src={el.images_product[0]?.image} alt={el.name} />
                     <div className={scss.cardInfo}>
                       <h4>{el.title}</h4>
-                      <p>{el.description}</p>
+                      <p>{el.ingredients}</p>
                       <span>${el.price}</span>
                     </div>
                   </div>

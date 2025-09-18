@@ -59,7 +59,7 @@ const Header = () => {
             <ScrollLink to="menu" smooth duration={500} offset={-100}>
               {t.menu}
             </ScrollLink>
-            <ScrollLink to="visit" smooth duration={500} offset={-100}>
+            <ScrollLink  to="visit" smooth duration={500} offset={-100}>
               {t.contacts}
             </ScrollLink>
 
@@ -70,7 +70,7 @@ const Header = () => {
               </button>
             </div>
 
-            <select onChange={(e) => handleLanguageChange(e.target.value)} value={lang || "en"}>
+            <select onClick={() => setMenu(!menu)} onChange={(e) => handleLanguageChange(e.target.value)} value={lang || "en"}>
               <option value="en">EN</option>
               <option value="ru">RU</option>
               <option value="ky">KY</option>
@@ -84,19 +84,18 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Мобильное меню */}
         <div style={{ display: menu ? "flex" : "none" }} className="modal">
           <div className="modal--nav">
-            <ScrollLink to="hero" smooth duration={500} offset={-100}>
+            <ScrollLink onClick={() => setMenu(!menu)} to="hero" smooth duration={500} offset={-100}>
               {t.interior}
             </ScrollLink>
-            <ScrollLink to="about" smooth duration={500} offset={-100}>
+            <ScrollLink onClick={() => setMenu(!menu)} to="about" smooth duration={500} offset={-100}>
               {t.about}
             </ScrollLink>
-            <ScrollLink to="menu" smooth duration={500} offset={-100}>
+            <ScrollLink onClick={() => setMenu(!menu)} to="menu" smooth duration={500} offset={-100}>
               {t.menu}
             </ScrollLink>
-            <ScrollLink to="visit" smooth duration={500} offset={-100}>
+            <ScrollLink onClick={() => setMenu(!menu)} to="visit" smooth duration={500} offset={-100}>
               {t.contacts}
             </ScrollLink>
 
